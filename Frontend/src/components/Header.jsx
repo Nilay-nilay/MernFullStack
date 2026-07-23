@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { IoClose } from "react-icons/io5";
 import { GiHamburgerMenu } from "react-icons/gi";
-
+import useDataContext from "../customHooks/useDataContext";
 const Header = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(
@@ -16,12 +16,12 @@ const Header = () => {
     setUser(null);
     navigate("/login");
   };
-
+  const { cartCount } = useDataContext();
   return (
     <>
       <header className="w-full flex justify-between items-center h-22 border-b border-black/15 shadow-xl px-10 py-2">
         <h1 className="text-[#1A56DB] text-3xl sm:text-4xl lg:text-5xl font-semibold uppercase">
-          NILAY& COLLECTION
+          NILAY & COLLECTION
         </h1>
         <nav className="hidden sm:flex">
           <ul className="flex items-center justify-center gap-10">
@@ -111,9 +111,8 @@ const Header = () => {
                   onClick={() => navigate("/home/cart")}
                   className="px-4 py-3 rounded-md border-2 border-green-600 text-green-600"
                 >
-                  Cart 🛒
+                  Cart 🛒 ({cartCount})
                 </button>
-
 
                 <button
                   onClick={logout}
